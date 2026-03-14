@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import InputField from "../components/InputField";
-
+import { useRouter } from "expo-router";
 export default function SignIn(){
-
+  const router = useRouter();
   const [phone,setPhone] = useState("");
   const [error,setError] = useState("");
   const [isValid,setIsValid] = useState(false);
@@ -61,6 +61,7 @@ export default function SignIn(){
 
     if(validatePhone(phone)){
       Alert.alert("Thông báo","Số điện thoại hợp lệ");
+      router.push("/home");
     }
     else{
       Alert.alert("Lỗi","Số điện thoại không đúng định dạng");
